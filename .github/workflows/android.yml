@@ -37,6 +37,17 @@ jobs:
           mkdir project
           unzip -q "$ZIP_FILE" -d project
 
+      - name: Align Java target to 17
+        run: |
+          cat >> project/app/build.gradle.kts <<'EOF'
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          EOF
+          
       - name: Build Android APK
         run: |
           cd project
